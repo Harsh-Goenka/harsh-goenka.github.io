@@ -1,4 +1,5 @@
 import { startCat, toggleCat } from "./cat.js";
+import { startGrid } from "./grid.js";
 
 const root = document.documentElement;
 const $ = (selector) => document.querySelector(selector);
@@ -94,6 +95,7 @@ if (!still.matches) {
   addEventListener("beforeprint", () => document.querySelectorAll(".later").forEach((part) => part.classList.remove("later")));
 }
 
+startGrid();
 startCat();
 
 // My local time.

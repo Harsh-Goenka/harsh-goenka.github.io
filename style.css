@@ -17,7 +17,7 @@ svg{display:block;flex:none}
 button{font:inherit;color:inherit}
 
 /* Bar */
-.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5}
 
 .bar .col{display:flex;align-items:center;gap:2px 22px;min-height:60px}
 .bar nav{display:flex;gap:4px 22px;margin-right:auto}
@@ -149,3 +149,10 @@ dialog p{padding:20px;color:var(--soft)}
 .now>*{transition:opacity 480ms ease,transform 560ms var(--out)}
 .now>:nth-child(2){transition-delay:70ms}
 section::before,footer::before{transition:transform 700ms var(--out)}
+
+/* The moving squares sit behind everything. The column covers them, so text stays on a plain page. */
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main.col,.bar .col{background:var(--paper)}
+.bar{border-bottom:0}.bar .col{border-bottom:1px solid var(--line)}
+section::before,.facts::before,.links.pad::before,footer::before,.who::before{left:0;width:100%;margin-left:0}
+@media print{.grid{display:none}}
