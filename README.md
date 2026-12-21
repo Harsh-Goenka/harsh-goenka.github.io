@@ -10,6 +10,7 @@ I'm a full-stack developer and project manager. The site shows my experience, th
 
 - My name is on five ID cards. Click one to turn it over. The barcodes are real Code 39 and spell what is on the card.
 - A pixel cat wanders around the page. Click it and it jumps. To send it away, press Ctrl K and type "cat".
+- Big, faint squares drift slowly on both sides of the page. The one under your cursor glows.
 - Ctrl K searches sections, projects and links.
 - Light and dark themes. People who ask their device for less motion get a still page.
 
@@ -23,6 +24,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step.
 | `style.css` | Layout, themes and motion |
 | `main.js` | ID cards, search, theme and copy button |
 | `cat.js` | The cat, drawn in code |
+| `grid.js` | The moving squares |
 
 To run it, start any local server in this folder, such as `python -m http.server`, and open the address it shows.
 
