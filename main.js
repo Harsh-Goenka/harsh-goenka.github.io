@@ -64,6 +64,19 @@ function lean(event) {
 deck.addEventListener("pointermove", lean);
 deck.addEventListener("pointerleave", lean);
 
+// "Open all" opens every row in its part, then offers to close them.
+for (const part of document.querySelectorAll(".rows")) {
+  const button = part.querySelector(".all"), rows = [...part.querySelectorAll("details")], title = part.querySelector("h2").textContent;
+  const label = () => {
+    const word = rows.every((row) => row.open) ? "Close all" : "Open all";
+    button.textContent = word;
+    button.setAttribute("aria-label", `${word} of ${title}`);
+  };
+  button.addEventListener("click", () => { const open = !rows.every((row) => row.open); rows.forEach((row) => { row.open = open; }); });
+  rows.forEach((row) => row.addEventListener("toggle", label));
+}
+addEventListener("beforeprint", () => document.querySelectorAll("details").forEach((row) => { row.open = true; }));
+
 // Each part settles into place the first time you reach it.
 if (!still.matches) {
   const watcher = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
