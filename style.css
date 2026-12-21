@@ -51,7 +51,20 @@ section::after,footer::after{content:"";position:absolute;top:-5px;left:-6px;rig
 
 .who{padding:22px 20px 20px}
 .who h1{font-size:clamp(34px,6vw,46px);letter-spacing:-.035em;line-height:1.08}
-.who p{color:var(--soft);font-size:19px;margin-top:6px}
+.who p{color:var(--soft);font-size:19px;margin-top:16px}
+
+/* Pixel lettering. --p is the size of one dot. */
+.px{--p:3px;display:flex;flex-wrap:wrap;gap:calc(var(--p)*3) calc(var(--p)*7)}
+.px svg{width:calc(var(--w)*var(--p));height:calc(7*var(--p))}
+h1 .px{--p:7px}
+h2{padding:4px 0}
+.build path{animation:dot 1ms var(--d) backwards}
+@keyframes dot{from{opacity:0}}
+.roles{--p:4px;display:grid;height:calc(7*var(--p));margin-top:20px;color:var(--soft)}
+.roles .px{--p:inherit;grid-area:1/1;flex-wrap:nowrap}
+.roles .px:last-child{color:var(--iris)}
+.roles path{opacity:0;transition:opacity 0s var(--d)}
+.roles .on path{opacity:1}
 .facts{list-style:none;padding:12px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font:500 14.5px/1.4 var(--mono);font-stretch:80%;letter-spacing:-.02em}
 .facts li{display:flex;align-items:center;gap:13px;min-height:40px}
 .facts svg{color:var(--soft)}
@@ -69,7 +82,7 @@ section::after,footer::after{content:"";position:absolute;top:-5px;left:-6px;rig
 section{margin-top:52px}
 .title{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:6px 20px;border-bottom:1px solid var(--line)}
 h2{font-size:27px}
-.all{border:0;background:none;cursor:pointer;color:var(--soft);font-size:15px;font-weight:550;min-height:44px;padding:0 10px;margin-right:-10px;border-radius:8px;white-space:nowrap;transition:color 160ms ease,background-color 160ms ease,transform 160ms var(--out)}
+.all{flex:none;border:0;background:none;cursor:pointer;color:var(--soft);font-size:15px;font-weight:550;min-height:44px;padding:0 10px;margin-right:-10px;border-radius:8px;white-space:nowrap;transition:color 160ms ease,background-color 160ms ease,transform 160ms var(--out)}
 .all:active{transform:scale(.97)}
 .rows details+details{border-top:1px solid var(--line)}
 .rows summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:1px 16px;align-items:center;padding:15px 20px;cursor:pointer;list-style:none;transition:background-color 160ms ease}
@@ -126,7 +139,7 @@ dialog p{padding:20px;color:var(--soft)}
  .col{width:calc(100% - 24px)}
  .bar .col{gap:0 4px;padding-inline:12px}.bar nav{gap:15px}.bar nav a{font-size:15px}.tool{padding:0 8px}.tool kbd{display:none}
  .facts{font-size:13.5px;gap:0 10px;padding-inline:16px}.facts li{gap:9px}
- h2{font-size:24px}.who,.links.pad{padding-inline:16px}.about.pad{padding-left:34px;padding-right:16px}.plain li{padding-inline:16px}footer{padding-inline:16px}.title,.rows summary{padding-inline:16px}.in{padding-inline:16px}.cells{padding-inline:16px}
+ h2{font-size:24px}.px{--p:2.5px}h1 .px{--p:4px}.roles{--p:2px;margin-top:16px}.who,.links.pad{padding-inline:16px}.about.pad{padding-left:34px;padding-right:16px}.plain li{padding-inline:16px}footer{padding-inline:16px}.title,.rows summary{padding-inline:16px}.in{padding-inline:16px}.cells{padding-inline:16px}
  .rows summary{grid-template-columns:minmax(0,1fr) 20px}
  .rows summary time{grid-column:1;grid-row:auto;text-align:left;margin-top:4px}
  .rows summary svg{grid-column:2;grid-row:1/4}
@@ -136,6 +149,7 @@ dialog p{padding:20px;color:var(--soft)}
  .did{grid-template-columns:minmax(0,1fr);gap:20px}
  .plain li{flex-direction:column}.plain span{text-align:left}
 }
+@media(max-width:350px){.roles{--p:1.75px}h1 .px{--p:3.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
 
 /* The cat walks over the page but never blocks it */

@@ -8,7 +8,8 @@ I'm a full-stack developer and project manager. The site shows my experience, th
 
 ## Small details
 
-- My name is on five ID cards. Click one to turn it over. The barcodes are real Code 39 and spell what is on the card.
+- My name is on five ID cards. They turn over by themselves, or click one. The barcodes are real Code 39 and spell what is on the card.
+- My name, the headings and the changing line under my name are built from pixels, dot by dot.
 - A pixel cat wanders around the page. Click it and it jumps. To send it away, press Ctrl K and type "cat".
 - Big, faint squares drift slowly on both sides of the page. The one under your cursor glows.
 - Ctrl K searches sections, projects and links.
@@ -23,6 +24,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step.
 | `index.html` | All the content |
 | `style.css` | Layout, themes and motion |
 | `main.js` | ID cards, search, theme and copy button |
+| `pixels.js` | The pixel lettering |
 | `cat.js` | The cat, drawn in code |
 | `grid.js` | The moving squares |
 

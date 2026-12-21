@@ -1,5 +1,6 @@
 import { startCat, toggleCat } from "./cat.js";
 import { startGrid } from "./grid.js";
+import { startHeadings, startRoles } from "./pixels.js";
 
 const root = document.documentElement;
 const $ = (selector) => document.querySelector(selector);
@@ -64,6 +65,14 @@ function lean(event) {
 }
 deck.addEventListener("pointermove", lean);
 deck.addEventListener("pointerleave", lean);
+// They also turn over by themselves, one after another, unless you are using them.
+let turned = false, touched = -Infinity;
+deck.addEventListener("click", () => { touched = performance.now(); });
+setInterval(() => {
+  if (still.matches || document.hidden || deck.matches(":hover, :focus-within") || performance.now() - touched < 12_000) return;
+  turned = !turned;
+  ids.forEach((id, i) => setTimeout(() => id.setAttribute("aria-pressed", turned), i * 150));
+}, 5500);
 
 // "Open all" opens every row in its part, then offers to close them.
 for (const part of document.querySelectorAll(".rows")) {
@@ -95,6 +104,8 @@ if (!still.matches) {
   addEventListener("beforeprint", () => document.querySelectorAll(".later").forEach((part) => part.classList.remove("later")));
 }
 
+startHeadings();
+startRoles($(".roles"));
 startGrid();
 startCat();
 
