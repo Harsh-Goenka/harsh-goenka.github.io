@@ -19,7 +19,8 @@ $("#theme").addEventListener("click", switchTheme);
 // The bars are real Code 39 barcodes. Each character is nine bars and gaps, wide (w) or narrow (n).
 const CODE = { "*": "nwnnwnwnn", A: "wnnnnwnnw", B: "nnwnnwnnw", D: "nnnnwwnnw", E: "wnnnwwnnn", G: "nnnnnwwnw", H: "wnnnnwwnn", I: "nnwnnwwnn", L: "nnwnnnnww", N: "nnnnwnnww", P: "nnwnwnnwn", R: "wnnnnnwwn", S: "nnwnnnwwn", T: "nnnnwnwwn", U: "wwnnnnnnw" };
 function barcode(text) {
-  let x = 0, path = "";
+  // Ten narrow bars of white on each side, as Code 39 needs, and dark bars on a white strip so phone scanners can read it on any card.
+  let x = 10, path = "";
   for (const letter of `*${text.toUpperCase()}*`) {
     [...CODE[letter]].forEach((size, i) => {
       const width = size === "w" ? 3 : 1;
@@ -28,7 +29,7 @@ function barcode(text) {
     });
     x += 1;
   }
-  return `<svg viewBox="0 0 ${x - 1} 9" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="${path}"/></svg>`;
+  return `<svg class="code" viewBox="0 -2 ${x + 9} 13" preserveAspectRatio="none" aria-hidden="true"><rect y="-2" width="${x + 9}" height="13" rx="1.5" fill="#fff"/><path fill="#0f1011" d="${path}"/></svg>`;
 }
 const deck = $(".deck"), still = matchMedia("(prefers-reduced-motion: reduce)");
 deck.innerHTML = [["H", "Plan"], ["A", "Design"], ["R", "Build"], ["S", "Test"], ["H", "Ship"]].map(([letter, step]) =>
